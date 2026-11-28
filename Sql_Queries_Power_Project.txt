@@ -1,0 +1,125 @@
+SELECT
+(SELECT  Count(*) FROM Customer) AS Total_Customers,
+(SELECT count(*) FROM Invoice) AS Total_Invoices,
+(SELECT sum(total) FROM Invoice)AS Total_Sales
+
+
+
+
+
+SELECT
+c.Country,
+count(i.invoiceId) AS Total_Invoices,
+sum(i.total) AS Total_Sales
+FROM Customer c
+JOIN Invoice i On 
+c.CustomerId=i.CustomerId
+GROUP BY Country
+ORDER By Total_Sales DESC
+LIMIT 5;
+
+
+
+SELECT
+c.FirstName ||''|| c.LastName AS CustomerName,
+c.Country,
+count(InvoiceId) AS Total_Invoices,
+sum(i.total) AS Total_Spent
+FROM Customer c
+JOIN Invoice i ON c.CustomerId = i.CustomerId
+GROUP  BY c.CustomerId
+ORDER BY Total_Spent DESC
+LIMIT 5;
+
+
+
+SELECT g.Name AS Genre_Name,
+count(il.invoiceLineId) AS Total_Songs_Sold,
+round(sum(il.UnitPrice*il.Quantity),2) AS Total_Revenue
+FROM Genre g
+JOIN Track t ON g.GenreId=t.GenreId
+JOIN InvoiceLine il ON t.TrackId=il.TrackId
+GROUP By g.Name
+ORDER BY Total_Revenue DESC
+LIMIT 5;
+
+
+
+SELECT 
+ar.Name AS Artist_Name,
+count(il.InvoiceLineId) AS Total_Tracks_Slod,
+round(sum(il.UnitPrice*il.Quantity),2)AS Total_Revenue
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t on al.AlbumId = t.AlbumId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY ar.Name
+ORDER BY Total_Revenue DESC
+LIMIT 5;
+
+
+SELECT
+ar.Name AS Artist_Name,
+il.UnitPrice,
+il.Quantity,
+round(il.UnitPrice*il.Quantity,2) AS Amount
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t ON al.AlbumId = t.AlbumId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+WHERE ar.Name IN ('Lost','Led Zeppelin')
+ORDER BY ar.Name, il.UnitPrice DESC;
+
+
+
+
+SELECT
+ar.Name AS Artist_Name,
+count(il.InvoiceLineId) AS Total_Tracks,
+avg(il.UnitPrice) AS AVG_Price,
+round(sum(il.UnitPrice*il.Quantity),2) AS Total_Revenue
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t ON al.AlbumId = t.AlbumId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+WHERE ar.Name IN ('Lost','Led Zeppelin')
+GROUP BY ar.Name;
+
+
+
+SELECT
+strftime('%Y-%m',invoiceDate) AS Month,
+count(*) AS Total_Invoices,
+round(sum(Total),2) AS Sales
+FROM Invoice
+GROUP BY Month
+ORDER By  Sales DESC;
+
+
+SELECT BillingCountry,sum(Total) AS Total_Sales FROM Invoice
+GROUP By BillingCountry
+ORDER By Total_Sales DESC
+LIMIT 5
+
+
+
+
+SELECT c.FirstName ||''|| c.LastName AS  Customer_Name,
+count(InvoiceID) AS Total_Orders,
+round(sum(i.Total),2) AS Total_Spent
+FROM Customer c
+INNER JOIN Invoice i ON 
+c.CustomerId = i.CustomerId
+GROUP BY c.CustomerId
+ORDER BY Total_Spent DESC
+LIMIT 5;
+
+
+
+SELECT e.FirstName AS Employee_Name,
+count(c.CustomerID) AS Total_Customers
+FROM Employee e
+INNER JOIN Customer c
+ON e.EmployeeId=c.SupportRepId
+GROUP BY e.EmployeeId
+ORDER BY  Total_Customers DESC;
